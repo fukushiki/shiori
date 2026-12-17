@@ -87,7 +87,7 @@ function paginate(reader) {
   const jump = document.createElement("button");
   jump.textContent = "目次 ↑";
   jump.onclick = () => {
-    top.scrollIntoView();
+    root.scrollIntoView({ block: "start", behavior: "instant" });
     menu.focus({ preventScroll: true });
   };
   bottom.append(prev, jump, next);
@@ -95,6 +95,7 @@ function paginate(reader) {
   root.append(bottom);
   let current;
   function show(n, scroll = true) {
+    const previous = current;
     current = Number.isInteger(n) && n >= 1 && n <= pages.length ? n : 1;
     pages.forEach((el, i) => (el.hidden = i + 1 !== current));
     count.textContent = current + " / " + pages.length;
@@ -102,8 +103,22 @@ function paginate(reader) {
     prev.disabled = current === 1;
     next.disabled = current === pages.length;
     if (scroll) {
-      pages[current - 1].focus({ preventScroll: true });
-      top.scrollIntoView();
+      const page = pages[current - 1];
+      page.focus({ preventScroll: true });
+      root.scrollIntoView({ block: "start", behavior: "instant" });
+      if (
+        previous !== current &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const offset = current > previous ? "14vh" : "-14vh";
+        page.animate(
+          [
+            { transform: "translateY(" + offset + ")", opacity: 0 },
+            { transform: "translateY(0)", opacity: 1 },
+          ],
+          { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+      }
     }
   }
   function move(n) {

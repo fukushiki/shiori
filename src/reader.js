@@ -32,7 +32,35 @@ async function open() {
   render(JSON.parse(new TextDecoder().decode(plain)));
   $("locked").hidden = true;
   $("paper").hidden = $("share").hidden = false;
-  $("share").onclick = () => share(location.href);
+  const canonical = location.origin + location.pathname + location.hash;
+  $("share").onclick = () => share(canonical);
+  const chapters = [...$("content").querySelectorAll(":scope > h1")];
+  if (chapters.length > 1) {
+    const menu = document.createElement("select");
+    menu.setAttribute("aria-label", "章へ移動");
+    menu.add(new Option("目次 ・ 全" + chapters.length + "章", ""));
+    chapters.forEach((heading, index) =>
+      menu.add(new Option(heading.textContent, String(index))),
+    );
+    menu.onchange = () => {
+      const target =
+        menu.value === "" ? $("heading") : chapters[Number(menu.value)];
+      target.scrollIntoView();
+    };
+    menu.className = "chapters";
+    $("content").prepend(menu);
+    $("paper").classList.add("booklet");
+    const sync = () => {
+      const index = chapters.findLastIndex(
+        (h) => h.getBoundingClientRect().top <= 90,
+      );
+      menu.selectedIndex = index + 1;
+    };
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+  if (new URLSearchParams(location.search).get("qr") === "1")
+    await share(canonical);
 }
 open().catch(() => {
   $("message").textContent =

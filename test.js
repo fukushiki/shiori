@@ -88,6 +88,43 @@ try {
   await p.waitForSelector('#status:text("取り下げ")');
   await read(b);
   await read(a, "生成AI");
+  await p.click("#new");
+  await p.fill("#body", "導入");
+  await p.press("#body", "End");
+  await p.click("#pagebreak");
+  await p.keyboard.insertText("本文");
+  await p.click("#preview");
+  await p.click(".turn .primary");
+  assert.equal(await p.innerText(".leaf:visible h1"), "本文");
+  await p.click("#preview");
+  const book = await publish(
+    "冊子",
+    "# 開始\n最初の文\n## 小見出し\n\n# 終了\n最後の文",
+  );
+  await read(book, "最初の文");
+  assert.equal(await page.locator(".leaf:visible").count(), 1);
+  assert(await page.isDisabled(".turn button:first-child"));
+  await page.click(".turn .primary");
+  assert(await page.isDisabled(".turn .primary"));
+  const deep = book.replace("/#", "/?page=2#");
+  assert.equal(page.url(), deep);
+  await page.click("#share");
+  await page.waitForSelector("#popup[open]");
+  const png = PNG.sync.read(
+    Buffer.from(
+      (await page.getAttribute("#qr", "src")).split(",")[1],
+      "base64",
+    ),
+  );
+  assert.equal(jsQR(png.data, png.width, png.height).data, deep);
+  await page.click("#close");
+  await page.goBack();
+  await page.waitForSelector('.leaf:visible:has-text("最初の文")');
+  await read(deep, "最後の文");
+  await page.selectOption(".chapters", "1");
+  assert.equal(page.url(), book);
+  await read(book.replace("/#", "/?page=999#"), "最初の文");
+  console.log("PASS: pagination, preview, chapter QR, history, fallback");
   console.log(
     "PASS: QR, isolation, Markdown safety, draft, stable URL, removal",
   );

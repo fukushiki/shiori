@@ -395,3 +395,56 @@ label {
     display: none;
   }
 }
+.pagebar,
+.turn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.pagebar {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+  padding: 10px 0;
+  color: var(--mute);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pagebar .chapters {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.turn {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 36px;
+  gap: 4px;
+}
+.turn button:nth-child(2) {
+  border: none;
+  color: var(--mute);
+}
+.leaf:focus {
+  outline: none;
+}
+.turn button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+@media print {
+  .pagebar,
+  .turn {
+    display: none;
+  }
+  .leaf[hidden] {
+    display: block;
+  }
+  .leaf + .leaf {
+    break-before: page;
+  }
+}

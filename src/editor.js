@@ -154,6 +154,20 @@ function insert(start, end = "", fallback = "") {
   area.focus();
   area.dispatchEvent(new Event("input", { bubbles: true }));
 }
+$("pagebreak").onclick = () => {
+  const start = area.selectionStart;
+  const prefix = start === 0 ? "# " : "\n\n# ";
+  const title =
+    area.value.slice(start, area.selectionEnd).trim().replace(/\s+/g, " ") ||
+    "ページタイトル";
+  area.setRangeText(prefix + title + "\n\n", start, area.selectionEnd);
+  area.focus();
+  area.setSelectionRange(
+    start + prefix.length,
+    start + prefix.length + title.length,
+  );
+  area.dispatchEvent(new Event("input", { bubbles: true }));
+};
 $("h").onclick = () => insert("\n## ", "\n", "見出し");
 $("bold").onclick = () => insert("**", "**", "強調");
 $("bullet").onclick = () => insert("\n- ", "", "項目");

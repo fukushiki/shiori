@@ -159,7 +159,8 @@ http
           JSON.stringify(action(JSON.parse(Buffer.concat(parts)))),
         );
       }
-      let f = Object.hasOwn(files, req.url) && files[req.url];
+      const path = req.url.split("?")[0];
+      let f = Object.hasOwn(files, path) && files[path];
       if (mock && /^\/docs\/data\/[\w-]{22}\.bin$/.test(req.url))
         f = vault + "/" + req.url.split("/").pop();
       if (!f) throw Error();

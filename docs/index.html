@@ -1,7 +1,53 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>しおり</title><link rel="stylesheet" href="style.css"><body>
-<header><b><i></i>しおり</b><span class="grow"></span><button id="theme" aria-label="配色を切り替え">◐</button><button id="share" class="primary" hidden>共有</button></header>
-<main><section id="locked"><div class="book"><i></i></div><h1>共有された資料を開く</h1><p id="message">受け取ったリンクを開くか、QR コードを読み取ってください。</p></section><article hidden id="paper"><small id="date"></small><h1 id="heading"></h1><section id="content"></section></article></main><dialog id="popup"><button id="close" aria-label="閉じる">×</button><h2>この資料を共有</h2><img id="qr" alt="共有用 QR コード"><input id="link" readonly aria-label="共有 URL"><div class="row"><button class="primary" id="copy">URL をコピー</button><a id="download" download="shiori.png">QR を保存</a></div><p>リンクを知る人は誰でもこの資料を読めます。</p></dialog><script src="reader.js"></script></body></html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="referrer" content="no-referrer" /><meta
+    name="robots"
+    content="noindex,nofollow,noarchive"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+  />
+  <title>しおり</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b><i></i>しおり</b><span class="grow"></span
+      ><button id="theme" aria-label="配色を切り替え">◐</button
+      ><button id="share" class="primary" hidden>共有</button>
+    </header>
+    <main>
+      <section id="locked">
+        <div class="book"><i></i></div>
+        <h1>共有された資料を開く</h1>
+        <p id="message">
+          受け取ったリンクを開くか、QR コードを読み取ってください。
+        </p>
+      </section>
+      <article hidden id="paper">
+        <small id="date"></small>
+        <h1 id="heading"></h1>
+        <section id="content"></section>
+      </article>
+    </main>
+    <dialog id="popup">
+      <button id="close" aria-label="閉じる">×</button>
+      <h2>この資料を共有</h2>
+      <img id="qr" alt="共有用 QR コード" /><input
+        id="link"
+        readonly
+        aria-label="共有 URL"
+      />
+      <div class="row">
+        <button class="primary" id="copy">URL をコピー</button
+        ><a id="download" download="shiori.png">QR を保存</a>
+      </div>
+      <p>リンクを知る人は誰でもこの資料を読めます。</p>
+    </dialog>
+    <script src="reader.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="referrer" content="no-referrer" /><meta
+    name="robots"
+    content="noindex,nofollow,noarchive"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+  />
+  <title>しおり</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b><i></i>しおり</b><span class="grow"></span
+      ><button id="theme" aria-label="配色を切り替え">◐</button
+      ><button class="primary" id="new">＋ 新規作成</button>
+    </header>
+    <main class="studio">
+      <aside>
+        <small>MY LIBRARY</small>
+        <h2>資料一覧</h2>
+        <input type="search" placeholder="資料を検索" id="search" />
+        <nav id="list"></nav>
+      </aside>
+      <div class="sheet">
+        <div class="row">
+          <button id="preview">プレビュー</button><span class="grow"></span
+          ><button id="save">下書き保存</button
+          ><button id="publish" class="primary">共有する</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="editor">
+          <input id="title" placeholder="資料のタイトル" maxlength="160" />
+          <div class="row tools">
+            <button id="h">見出し</button><button id="bold">太字</button
+            ><button id="bullet">箇条書き</button
+            ><button id="picture">＋ 画像</button
+            ><button id="load">.md 読込</button>
+          </div>
+          <input type="file" hidden id="file" accept=".md,.txt" /><input
+            type="file"
+            hidden
+            id="image"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+          />
+          <textarea
+            id="body"
+            placeholder="ここから書き始めましょう。Markdown も使えます。"
+          ></textarea
+          ><label for="memo">自分用メモ ・ 共有対象外</label
+          ><textarea
+            id="memo"
+            placeholder="個人的な補足や確認事項はここへ"
+          ></textarea>
+        </div>
+        <article hidden id="paper">
+          <small id="date"></small>
+          <h1 id="heading"></h1>
+          <section id="content"></section>
+        </article>
+        <footer class="row">
+          <small id="state">ローカル下書き</small><span class="grow"></span
+          ><button hidden id="stop">共有停止</button
+          ><button hidden id="share">URL・QR</button>
+        </footer>
+      </div>
+    </main>
+    <dialog id="popup">
+      <button id="close" aria-label="閉じる">×</button>
+      <h2>この資料を共有</h2>
+      <img id="qr" alt="共有用 QR コード" /><input
+        id="link"
+        readonly
+        aria-label="共有 URL"
+      />
+      <div class="row">
+        <button class="primary" id="copy">URL をコピー</button
+        ><a id="download" download="shiori.png">QR を保存</a>
+      </div>
+      <p>リンクを知る人は誰でもこの資料を読めます。</p>
+    </dialog>
+    <script src="editor.js"></script>
+  </body>
+</html>

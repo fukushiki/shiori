@@ -1,0 +1,27 @@
+{
+  "name": "shiori",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run build && node test.js",
+    "start": "node server.js",
+    "build": "esbuild src/reader.js --bundle --minify --outfile=docs/reader.js && esbuild src/editor.js --bundle --minify --outfile=local/editor.js",
+    "setup": "node setup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "markdown-it": "^15.1.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3"
+  }
+}

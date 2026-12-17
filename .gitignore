@@ -1,0 +1,4 @@
+node_modules/
+.vault/
+test-results/
+.env*

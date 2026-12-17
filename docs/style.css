@@ -41,8 +41,10 @@ header {
   border-bottom: 1px solid var(--line);
 }
 header b {
-  font: 700 23px serif;
-  letter-spacing: 0.13em;
+  font: 700 clamp(18px, 5vw, 24px) Georgia, serif;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  flex-wrap: nowrap;
 }
 i {
   display: inline-block;
